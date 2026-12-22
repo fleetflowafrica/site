@@ -153,6 +153,7 @@ p { margin: 0; }
 .tarif .recommande { position: absolute; top: -11px; right: 18px; background: var(--signal); color: var(--encre); font: 600 11px/1 var(--mono); letter-spacing: .08em; text-transform: uppercase; padding: 6px 9px; border-radius: 99px; }
 .tarif .btn { margin-top: 22px; height: 44px; }
 .note-tarifs { margin-top: 18px; text-align: center; color: var(--texte-3); font-size: 14px; }
+.note-marques { margin-top: 18px; color: var(--texte-3); font-size: 13px; line-height: 1.5; }
 
 /* Vidéo */
 .video { max-width: 1000px; margin-inline: auto; border-radius: 16px; overflow: hidden; border: 1px solid rgba(255, 255, 255, .1); background: #000; box-shadow: 0 40px 100px rgba(0, 0, 0, .5); }
