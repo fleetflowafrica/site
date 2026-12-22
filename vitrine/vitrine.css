@@ -401,3 +401,18 @@ html:not(.anime) .film-boutons [data-film="0"] { display: none; }
 .photo-fond::before { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, rgba(16, 18, 14, .88), rgba(16, 18, 14, .58)); } .final.photo-fond::before { background: linear-gradient(rgba(16, 18, 14, .62), rgba(16, 18, 14, .8)); }
 .photo-fond .conteneur p, .photo-fond .contact { color: #e6e9dc !important; } .final .btn-contour { background: rgba(16, 18, 14, .5); border-color: rgba(255, 255, 255, .45); }
 @media (max-width: 640px) { .metier { height: 480px; } .film-boutons:not([hidden]) { margin-top: -20px; justify-content: flex-start; } .photo-fond::before { background: rgba(16, 18, 14, .78); } }
+
+/* ---------- Téléphone : une seule colonne bien rangée, une carte entière à la fois, rien de coupé ---------- */
+@media (max-width: 640px) {
+  .section { padding: 60px 0; } .section-tete { margin-bottom: 28px; } .section-tete p { font-size: 17px; }
+  .section-tete.centre { text-align: left; margin-inline: 0; }
+  .heros { padding-top: 40px; } .heros .accroche { font-size: 16.5px; } .heros .ctas { margin-top: 26px; }
+  .heros .rassure { gap: 4px 16px; font-size: 13px; }
+  .mur { margin-top: 26px; } .ecran-heros { margin-top: 30px; }
+  .secteurs { display: none; } .note-tarifs { text-align: left; }
+  .metiers { gap: 20px; padding: 4px 16px 8px; scroll-snap-type: x mandatory; scroll-padding-inline: 16px; }
+  .metier { flex-basis: calc(100vw - 32px); height: min(480px, 124vw); scroll-snap-align: start; scroll-snap-stop: always; }
+  .film-boutons:not([hidden]) { margin: 0 0 16px; }
+  .fonction { padding: 34px 0; gap: 22px; } .capture { box-shadow: 0 18px 40px -26px rgba(16, 18, 14, .4); }
+  .terrain { gap: 34px; } .avis { display: none; } .anime .telephone { transform: none; } .telephone { width: min(300px, 86%); }
+}

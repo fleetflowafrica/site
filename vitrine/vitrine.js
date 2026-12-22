@@ -107,16 +107,23 @@
       x.target.classList.toggle('joue', x.isIntersecting);
     }));
     [...film.children].forEach((e) => jeu.observe(e));
+    // Sur téléphone, une carte entière à la fois : la bande avance d'une carte toutes les 4,5 s au lieu de glisser
+    const parCarte = window.matchMedia('(max-width: 640px)'); let prochaine = 0;
     let visible = false; let survol = false; let x = 0; let avant = 0;
     const mesurer = () => { boucle = film.children[cartes.length].offsetLeft - cartes[0].offsetLeft; };
     const avancer = (t) => {
       if (!visible) return;
       const dt = Math.min(50, t - avant); avant = t;
+      if (parCarte.matches) {
+        if (arret || t < repos || film.matches(':focus-visible')) prochaine = t + 4500;
+        else if (t > prochaine) { prochaine = t + 4500; if (film.scrollLeft >= boucle - 2) film.scrollTo({ left: film.scrollLeft - boucle, behavior: 'instant' }); film.scrollBy({ left: largeurCarte(), behavior: 'smooth' }); }
+        requestAnimationFrame(avancer); return;
+      }
       if (arret || survol || t < repos || film.matches(':focus-visible')) x = film.scrollLeft;
       else { if (Math.abs(film.scrollLeft - x) > 2) x = film.scrollLeft; x += dt * 0.042; if (x >= boucle) x -= boucle; film.scrollLeft = x; }
       requestAnimationFrame(avancer);
     };
-    new IntersectionObserver(([e]) => { const etait = visible; visible = e.isIntersecting; if (visible && !etait) { mesurer(); avant = performance.now(); requestAnimationFrame(avancer); } }).observe(film);
+    new IntersectionObserver(([e]) => { const etait = visible; visible = e.isIntersecting; if (visible && !etait) { mesurer(); avant = performance.now(); prochaine = avant + 4500; requestAnimationFrame(avancer); } }).observe(film);
     film.addEventListener('pointerenter', (e) => { survol = e.pointerType === 'mouse'; }); film.addEventListener('pointerleave', () => { survol = false; });
     ['touchstart', 'touchmove', 'touchend', 'wheel'].forEach((n) => film.addEventListener(n, () => { repos = performance.now() + 3500; }, { passive: true }));
     addEventListener('resize', mesurer);
