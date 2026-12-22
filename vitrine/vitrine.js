@@ -1,5 +1,30 @@
 // Vitrine animée : rien n'est caché tant que ce script n'a pas démarré, et tout reste immobile si l'appareil demande moins d'animations.
 (() => {
+  // Menu du téléphone : se referme après un choix, avec Échap ou en touchant ailleurs
+  const menu = document.querySelector('.menu-tel');
+  if (menu) {
+    menu.addEventListener('click', (e) => { if (e.target.closest('a')) menu.open = false; });
+    document.addEventListener('click', (e) => { if (!menu.contains(e.target)) menu.open = false; });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && menu.open) { menu.open = false; menu.querySelector('summary').focus(); } });
+  }
+
+  // Bande des métiers : flèches et glissement du doigt toujours possibles, défilement seul plus bas
+  const film = document.querySelector('.metiers');
+  const boutons = document.querySelector('.film-boutons');
+  let boucle = 0; let repos = 0; let arret = false;
+  const largeurCarte = () => film.children[1].offsetLeft - film.children[0].offsetLeft;
+  if (film && boutons) {
+    boutons.hidden = false;
+    boutons.addEventListener('click', (e) => {
+      const b = e.target.closest('button'); if (!b) return;
+      const sens = Number(b.dataset.film);
+      if (!sens) { arret = !arret; b.setAttribute('aria-pressed', arret); b.setAttribute('aria-label', arret ? 'Reprendre le défilement' : 'Arrêter le défilement'); return; }
+      repos = performance.now() + 5000;
+      if (boucle && sens < 0 && film.scrollLeft < largeurCarte()) film.scrollLeft += boucle;
+      film.scrollBy({ left: sens * largeurCarte(), behavior: 'smooth' });
+    });
+  }
+
   const racine = document.documentElement;
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) return;
   racine.classList.add('anime');
@@ -63,22 +88,48 @@
     bulle.textContent = etapes[n].dataset.bulle || ''; bulle.classList.toggle('vu', !!bulle.textContent);
   };
 
-  // Dernière section : la route et le camion
-  const fin = $('.final');
-  let routier;
-  if (fin) {
-    const route = creer('route-finale');
-    route.innerHTML = '<i></i><svg viewBox="0 0 120 54"><g class="corps"><rect x="2" y="6" width="74" height="34" rx="4"/><path d="M80 14h18c3 0 5 1 7 4l9 12c1 1 2 3 2 5v5H80z"/></g><path class="vitre" d="M88 19h9c2 0 3 .5 4 2l6 9H88z"/><g transform="translate(23 7) scale(.5)"><path d="M13 47V22a9 9 0 0 1 9-9h20a5 5 0 0 1 0 10H25a2 2 0 0 0-2 2v5h7a5 5 0 0 1 0 10h-7v7a5 5 0 0 1-10 0z"/><circle cx="42" cy="46" r="5"/><path class="onde" d="M42 35.5A10.5 10.5 0 0 1 52.5 46"/></g><g class="roue"><circle cx="20" cy="42" r="8"/><circle cx="60" cy="42" r="8"/><circle cx="100" cy="42" r="8"/></g><g class="moyeu"><circle cx="20" cy="42" r="3"/><circle cx="60" cy="42" r="3"/><circle cx="100" cy="42" r="3"/></g></svg>';
-    fin.append(route); routier = $('svg', route);
-  }
-
   // Apparitions, décalées dans un même groupe
   const guet = new IntersectionObserver((l) => l.forEach((x) => { if (x.isIntersecting) { x.target.classList.add('vu'); guet.unobserve(x.target); } }), { rootMargin: '0px 0px -12% 0px' });
-  tous('.section-tete, .titre-mots, .probleme, .atout, .tarif, .gps-bloc, .faq details, .terrain > *, .final .ctas, .video, .fonction').forEach((e) => {
+  tous('.section-tete, .titre-mots, .metiers, .probleme, .atout, .tarif, .gps-bloc, .faq details, .terrain > *, .final .ctas, .video, .fonction').forEach((e) => {
     e.classList.add('entre');
     e.style.setProperty('--rang', [...e.parentElement.children].indexOf(e) % 5);
     guet.observe(e);
   });
+
+  // Métiers : la bande avance seule et boucle ; elle s'arrête sous la souris, au toucher, au clavier et hors de l'écran
+  if (film) {
+    const cartes = [...film.children];
+    cartes.forEach((c) => { const d = c.cloneNode(true); d.setAttribute('aria-hidden', 'true'); d.removeAttribute('data-scene'); film.append(d); });
+    // La seconde photo d'une carte n'est chargée que si on voit la carte ; l'échange commence une fois qu'elle est là
+    const jeu = new IntersectionObserver((l) => l.forEach((x) => {
+      const seconde = $('img[data-src]', x.target);
+      if (x.isIntersecting && seconde) { seconde.src = seconde.dataset.src; seconde.removeAttribute('data-src'); seconde.decode().then(() => x.target.classList.add('duo'), () => {}); }
+      x.target.classList.toggle('joue', x.isIntersecting);
+    }));
+    [...film.children].forEach((e) => jeu.observe(e));
+    let visible = false; let survol = false; let x = 0; let avant = 0;
+    const mesurer = () => { boucle = film.children[cartes.length].offsetLeft - cartes[0].offsetLeft; };
+    const avancer = (t) => {
+      if (!visible) return;
+      const dt = Math.min(50, t - avant); avant = t;
+      if (arret || survol || t < repos || film.matches(':focus-visible')) x = film.scrollLeft;
+      else { if (Math.abs(film.scrollLeft - x) > 2) x = film.scrollLeft; x += dt * 0.042; if (x >= boucle) x -= boucle; film.scrollLeft = x; }
+      requestAnimationFrame(avancer);
+    };
+    new IntersectionObserver(([e]) => { const etait = visible; visible = e.isIntersecting; if (visible && !etait) { mesurer(); avant = performance.now(); requestAnimationFrame(avancer); } }).observe(film);
+    film.addEventListener('pointerenter', (e) => { survol = e.pointerType === 'mouse'; }); film.addEventListener('pointerleave', () => { survol = false; });
+    ['touchstart', 'touchmove', 'touchend', 'wheel'].forEach((n) => film.addEventListener(n, () => { repos = performance.now() + 3500; }, { passive: true }));
+    addEventListener('resize', mesurer);
+  }
+
+  // Accueil : les visages défilent de chaque côté du titre, les vues d'Abidjan se relaient (chargées une fois la page affichée)
+  tous('.mur .col').forEach((c) => { const f = document.createElement('div'); f.className = 'file'; f.append(...c.children); [...f.children].forEach((i) => f.append(i.cloneNode())); c.append(f); });
+  const fond = $('.heros-fond');
+  if (fond) addEventListener('load', () => setTimeout(() => {
+    ['abidjan-plateau', 'abidjan-pont'].forEach((n) => { const v = fond.firstElementChild.cloneNode(true); $('source', v).srcset = `/vitrine/photos/${n}-tel.webp`; const i = $('img', v); i.removeAttribute('fetchpriority'); i.src = `/vitrine/photos/${n}.webp`; fond.append(v); });
+    let n = 0; const vuesFond = [...fond.children]; vuesFond[0].classList.add('vue'); fond.classList.add('tourne');
+    setInterval(() => { if (document.hidden || scrollY > innerHeight) return; const suivante = (n + 1) % vuesFond.length; if (!$('img', vuesFond[suivante]).complete) return; vuesFond[n].classList.remove('vue'); n = suivante; vuesFond[n].classList.add('vue'); }, 6500);
+  }, 4000));
 
   // Ce qui suit la molette : un seul calcul par image affichée
   const heros = $('.heros-scene'); const flottants = tous('.flottant'); const telephone = $('.telephone');
@@ -105,10 +156,6 @@
     if (telephone) {
       const r = telephone.getBoundingClientRect();
       if (r.top < h && r.bottom > 0) telephone.style.setProperty('--t', (((r.top + r.height / 2) - h / 2) / h).toFixed(3));
-    }
-    if (routier) {
-      const r = fin.getBoundingClientRect();
-      if (r.top < h) routier.style.setProperty('--x', borne((h - r.top) / Math.max(1, Math.min(r.height, h) * 1.15)).toFixed(4));
     }
   };
   const demander = () => { if (!prevu) { prevu = true; requestAnimationFrame(suivre); } };
