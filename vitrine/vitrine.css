@@ -430,3 +430,35 @@ html:not(.anime) .film-boutons [data-film="0"] { display: none; }
 @media (min-width: 981px) and (max-width: 1199px) { .tarif { padding: 24px 16px; } .tarif:not(:first-child) .prix { font-size: 21px; } .tarif:not(:first-child) .prix small:last-child { display: block; margin-top: 4px; } .tarif:first-child { padding: 24px 22px; } }
 @media (max-width: 980px) { .pied a, .entete .connexion { display: inline-flex; align-items: center; min-height: 40px; } }
 @media (max-width: 640px) { .entete .connexion { display: none; } }
+
+/* ---------- Page allégée : accueil aéré, menu court, métiers centrés, à propos, bas de page complet ---------- */
+.heros { padding-top: 116px; } .heros .accroche { margin-top: 26px; font-size: clamp(18px, 1.7vw, 21px); } .heros .ctas { margin-top: 38px; } .heros .rassure { margin-top: 24px; background: none; padding: 0; }
+.ecran-heros { margin-top: 84px; }
+.entete nav { gap: 30px; font-size: 15px; }
+.langue { font: 600 13px/1 var(--mono); letter-spacing: .06em; color: var(--encre-texte); text-decoration: none; min-width: 40px; height: 40px; display: inline-grid; place-items: center; border-radius: 10px; } .langue:hover { color: #fff; background: rgba(255, 255, 255, .08); }
+.film-boutons:not([hidden]) { justify-content: center; margin: 14px 0 0; }
+.anime .metiers { padding-inline: 0; }
+.probleme h3 { margin-bottom: 8px; }
+.apropos { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 56px; align-items: center; }
+.apropos img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 22px; }
+.apropos a { white-space: nowrap; }
+.apropos h2 { margin: 14px 0 18px; font-size: clamp(28px, 3.6vw, 42px); } .apropos p { color: var(--texte-2); font-size: 17.5px; } .apropos p + p { margin-top: 14px; } .apropos a { color: var(--vert); font-weight: 600; }
+#contact .conteneur { display: grid; grid-template-columns: 1.6fr 1fr 1fr 1.4fr; gap: 36px 40px; align-items: start; justify-content: stretch; padding: 60px 0 28px; }
+#contact .pied-marque .marque { color: #eef0e6; } #contact .pied-marque p { margin-top: 14px; line-height: 1.6; }
+#contact nav, #contact .pied-contact { display: grid; justify-items: start; gap: 4px; } #contact b { color: #eef0e6; font-size: 14.5px; font-weight: 600; margin-bottom: 6px; }
+#contact nav a, #contact .contact a { display: inline-flex; align-items: center; min-height: 34px; font-size: 15px; } #contact a:hover { color: #fff; }
+#contact .contact { display: grid; justify-items: start; gap: 2px; margin: 0; color: var(--encre-muet); font-size: 14px; } #contact .contact a { border: 0; font-weight: 500; }
+.pied-bas { grid-column: 1 / -1; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; padding-top: 22px; margin-top: 10px; border-top: 1px solid rgba(255, 255, 255, .08); font-size: 13.5px; }
+@media (max-width: 980px) { #contact .conteneur { grid-template-columns: 1fr 1fr; } .apropos { gap: 32px; } #contact nav a, #contact .contact a { min-height: 40px; } }
+@media (max-width: 640px) {
+  .heros { padding-top: 64px; } .heros .ctas { margin-top: 32px; } .ecran-heros { margin-top: 48px; } .mur { margin-top: 44px; }
+  .entete .actions { gap: 4px; }
+  .anime .metiers { padding-inline: 16px; } .film-boutons:not([hidden]) { margin: 14px 0 0; }
+  .apropos { grid-template-columns: 1fr; } #contact .conteneur { gap: 30px 20px; padding: 44px 0 24px; } #contact .pied-marque, #contact .pied-contact { grid-column: 1 / -1; }
+}
+@media (max-width: 374px) { .entete .langue { display: none; } }
+/* Au téléphone, le nom tient sur une ligne : le choix de langue est dans le menu et en bas de page */
+@media (max-width: 480px) { .entete .langue { display: none; } .entete .marque { white-space: nowrap; font-size: 16.5px; } }
+@media (max-width: 374px) { .entete .marque { font-size: 15px; gap: 7px; } .entete .marque img { width: 30px; height: 30px; } .entete .btn { padding-inline: 13px; } }
+@media (min-width: 641px) { .note-marques { text-align: center; margin-inline: auto; } }
+@media (max-width: 356px) { .entete .marque { white-space: normal; line-height: 1.2; } }

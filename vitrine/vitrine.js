@@ -18,7 +18,7 @@
     boutons.addEventListener('click', (e) => {
       const b = e.target.closest('button'); if (!b) return;
       const sens = Number(b.dataset.film);
-      if (!sens) { arret = !arret; b.setAttribute('aria-pressed', arret); b.setAttribute('aria-label', arret ? 'Reprendre le défilement' : 'Arrêter le défilement'); return; }
+      if (!sens) { arret = !arret; b.setAttribute('aria-pressed', arret); b.setAttribute('aria-label', document.documentElement.lang === 'en' ? (arret ? 'Resume scrolling' : 'Stop scrolling') : (arret ? 'Reprendre le défilement' : 'Arrêter le défilement')); return; }
       repos = performance.now() + 5000;
       if (boucle && sens < 0 && film.scrollLeft < largeurCarte()) film.scrollLeft += boucle;
       film.scrollBy({ left: sens * largeurCarte(), behavior: 'smooth' });
@@ -90,7 +90,7 @@
 
   // Apparitions, décalées dans un même groupe
   const guet = new IntersectionObserver((l) => l.forEach((x) => { if (x.isIntersecting) { x.target.classList.add('vu'); guet.unobserve(x.target); } }), { rootMargin: '0px 0px -12% 0px' });
-  tous('.section-tete, .titre-mots, .metiers, .probleme, .atout, .tarif, .gps-bloc, .faq details, .terrain > *, .final .ctas, .video, .fonction').forEach((e) => {
+  tous('.section-tete, .titre-mots, .metiers, .probleme, .atout, .tarif, .gps-bloc, .faq details, .apropos > *, .terrain > *, .final .ctas, .video, .fonction').forEach((e) => {
     e.classList.add('entre');
     e.style.setProperty('--rang', [...e.parentElement.children].indexOf(e) % 5);
     guet.observe(e);
@@ -109,8 +109,11 @@
     [...film.children].forEach((e) => jeu.observe(e));
     // Sur téléphone, une carte entière à la fois : la bande avance d'une carte toutes les 4,5 s au lieu de glisser
     const parCarte = window.matchMedia('(max-width: 640px)'); let prochaine = 0;
-    let visible = false; let survol = false; let x = 0; let avant = 0;
+    let visible = false; let survol = false; let x = 0; let avant = 0; // x : position exacte, au demi-pixel
+    // À l'arrivée, une carte est au milieu et il y en a des deux côtés : la bande part de la copie, pas du bord gauche
     const mesurer = () => { boucle = film.children[cartes.length].offsetLeft - cartes[0].offsetLeft; };
+    const centrer = () => { mesurer(); if (!parCarte.matches) { film.scrollLeft = boucle - (film.clientWidth - cartes[0].offsetWidth) / 2; x = film.scrollLeft; } };
+    centrer(); addEventListener('load', centrer, { once: true });
     const avancer = (t) => {
       if (!visible) return;
       const dt = Math.min(50, t - avant); avant = t;
