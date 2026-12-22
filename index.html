@@ -1,0 +1,395 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FleetFlow Africa — Logiciel de gestion de flotte : GPS, carburant, entretien, missions</title>
+<meta name="description" content="FleetFlow Africa réunit toute votre flotte sur un seul écran : carte GPS en direct, contrôle du carburant, entretien, missions, documents, coûts au kilomètre. En FCFA, export SYSCOHADA. Essai gratuit 30 jours, sans carte bancaire.">
+<meta name="theme-color" content="#10120e">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/vitrine/polices/geist-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/vitrine/vitrine.css?v=mxyvdprl">
+<meta property="og:type" content="website">
+<meta property="og:title" content="FleetFlow Africa — Toute votre flotte. Un seul écran.">
+<meta property="og:description" content="GPS en direct, carburant contrôlé, entretien, missions et coûts réels de chaque véhicule. Essai gratuit 30 jours.">
+<meta property="og:image" content="https://fleetflowafrica.com/vitrine/ecrans/tableau-de-bord.webp">
+<meta property="og:locale" content="fr_FR">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"FleetFlow Africa","applicationCategory":"BusinessApplication","operatingSystem":"Web","inLanguage":"fr","description":"Logiciel de gestion de flotte : GPS en direct, contrôle du carburant, entretien, missions, documents et coûts au kilomètre.","offers":{"@type":"Offer","description":"Essai gratuit de 30 jours, sans carte bancaire"}}</script>
+<script src="/vitrine/vitrine.js?v=mxyvdpr0" defer></script>
+<meta name="robots" content="noindex">
+<style>
+.bientot { position: fixed; inset: 0; z-index: 50; display: grid; place-items: center; padding: 20px; background: rgba(8, 10, 6, .72); opacity: 0; visibility: hidden; transition: opacity .25s, visibility .25s; }
+.bientot:target { opacity: 1; visibility: visible; }
+.bientot div { max-width: 440px; padding: 34px 30px; border-radius: 20px; background: var(--surface); text-align: center; box-shadow: 0 40px 90px rgba(0, 0, 0, .5); }
+.bientot img { width: 56px; height: 56px; margin: 0 auto 18px; } .bientot h2 { font-size: 28px; } .bientot p { margin: 12px 0 24px; color: var(--texte-2); }
+</style>
+</head>
+<body>
+
+<header class="entete">
+  <div class="conteneur">
+    <a class="marque" href="/" aria-label="FleetFlow Africa, accueil">
+      <img src="/favicon.svg" width="34" height="34" alt="">
+      FleetFlow Africa
+    </a>
+    <nav aria-label="Sections">
+      <a href="#fonctions">Fonctionnalités</a>
+      <a href="#pour-qui">Pour qui</a>
+      <a href="#tarifs">Tarifs</a>
+      <a href="#questions">Questions</a>
+    </nav>
+    <div class="actions">
+      <a class="connexion" href="#bientot">Se connecter</a>
+      <a class="btn btn-signal" href="#bientot">Essai gratuit</a>
+    </div>
+  </div>
+</header>
+
+<main>
+  <!-- Héros -->
+  <section class="heros sombre">
+    <div class="conteneur">
+      <div class="heros-texte">
+        <span class="pastille-direct">Gestion de flotte · en direct</span>
+        <h1>Toute votre flotte.<br><em>Un seul écran.</em></h1>
+        <p class="accroche">Positions GPS, carburant, entretien, missions, documents et coût réel de chaque véhicule : FleetFlow Africa rassemble ce qui est aujourd’hui dispersé entre le GPS, Excel, les carnets et WhatsApp.</p>
+        <div class="ctas">
+          <a class="btn btn-signal" href="#bientot">Démarrer l’essai gratuit
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          <a class="btn btn-contour" href="#fonctions">Voir ce que fait FleetFlow</a>
+        </div>
+        <div class="rassure"><span>30 jours gratuits</span><span>Sans carte bancaire</span><span>Avec ou sans GPS</span></div>
+      </div>
+      <div class="heros-scene">
+      <div class="ecran-heros">
+        <div class="barre-fenetre" aria-hidden="true"><i></i><i></i><i></i></div>
+        <img src="/vitrine/ecrans/tableau-de-bord.webp" width="1600" height="1000" alt="Tableau de bord FleetFlow : véhicules en conduite, alertes, coûts du mois et échéances" fetchpriority="high">
+      </div>
+        <div class="flottant un" aria-hidden="true"><i><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.200-7-11.500a7 7 0 0 1 14 0C19 14.800 12 21 12 21z"/><circle cx="12" cy="9.500" r="2.500"/></svg></i><span><b>Livraison faite</b><small>Bon signé sur place</small></span></div>
+        <div class="flottant deux alerte" aria-hidden="true"><i><svg viewBox="0 0 24 24"><path d="M12 3s6 6.500 6 11a6 6 0 0 1-12 0c0-4.500 6-11 6-11z"/></svg></i><span><b>Chute de carburant</b><small>Camion à l’arrêt, à vérifier</small></span></div>
+        <div class="flottant trois" aria-hidden="true"><i><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></i><span><b>Vidange à prévoir</b><small>Alerte avant l’échéance</small></span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Secteurs -->
+  <div class="secteurs" id="pour-qui">
+    <div class="conteneur">
+      <span class="titre">Pensé pour :</span>
+      <span class="tag">Transport de marchandises</span>
+      <span class="tag">BTP, mines &amp; engins</span>
+      <span class="tag">Livraison &amp; distribution</span>
+      <span class="tag">Location de véhicules</span>
+      <span class="tag">VTC &amp; taxi</span>
+      <span class="tag">Flotte d’entreprise &amp; administration</span>
+      <span class="tag">Agriculture &amp; agro-industrie</span>
+    </div>
+  </div>
+
+  <!-- Problèmes -->
+  <section class="section">
+    <div class="conteneur">
+      <div class="section-tete">
+        <span class="surtitre">Ce qui coûte cher</span>
+        <h2>Ce que vous ne voyez pas vous coûte chaque mois.</h2>
+        <p>Une flotte perd de l’argent dans les angles morts : entre ce qui est payé et ce qui est réellement roulé, entre une échéance oubliée et une amende, entre un camion rentable et un camion qui ne l’est plus.</p>
+      </div>
+      <div class="grille-3">
+        <article class="probleme">
+          <span class="jauge" aria-hidden="true"><svg viewBox="0 0 300 34" preserveAspectRatio="xMinYMid meet"><path class="fond" d="M5 17H295"/><path class="ok" pathLength="100" d="M5 17H295"/></svg></span>
+          <span class="num">01 · CARBURANT</span>
+          <h3>Les litres payés ne collent pas aux kilomètres roulés.</h3>
+          <p>Pleins gonflés, siphonnage, cartes carburant utilisées hors service : sans rapprochement, l’écart reste invisible.</p>
+          <p class="reponse">FleetFlow compare litres servis, distance GPS et consommation théorique, véhicule par véhicule.</p>
+        </article>
+        <article class="probleme">
+          <span class="jauge" aria-hidden="true"><svg viewBox="0 0 300 34" preserveAspectRatio="xMinYMid meet"><path class="fond" d="M5 17H295"/><path class="ok" pathLength="100" d="M5 17H205"/><circle class="point" cx="215" cy="17" r="9"/></svg></span>
+          <span class="num">02 · ÉCHÉANCES</span>
+          <h3>Une assurance, une visite ou une vidange oubliée.</h3>
+          <p>Documents expirés, entretien en retard, pneus usés : on s’en rend compte au contrôle routier ou à la panne.</p>
+          <p class="reponse">Alertes avant échéance, entretien préventif au km, aux heures moteur ou à la date.</p>
+        </article>
+        <article class="probleme">
+          <span class="jauge" aria-hidden="true"><svg viewBox="0 0 300 34" preserveAspectRatio="xMinYMid meet"><rect class="barre v" style="--b:0" x="4" y="20" width="34" height="14" rx="4"/><rect class="barre v" style="--b:1" x="54" y="14" width="34" height="20" rx="4"/><rect class="barre v" style="--b:2" x="104" y="22" width="34" height="12" rx="4"/><rect class="barre b" style="--b:3" x="154" y="8" width="34" height="26" rx="4"/><rect class="barre v" style="--b:4" x="204" y="16" width="34" height="18" rx="4"/><rect class="barre " style="--b:5" x="254" y="0" width="34" height="34" rx="4"/></svg></span>
+          <span class="num">03 · COÛT RÉEL</span>
+          <h3>Personne ne sait ce que coûte vraiment un véhicule.</h3>
+          <p>Carburant, réparations, pièces, pneus, amendes, sinistres : les dépenses sont éparpillées et la rentabilité se devine.</p>
+          <p class="reponse">Coût au kilomètre, par site, rentabilité par client et budgets suivis.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Fonctions -->
+  <section class="section" id="fonctions" style="padding-top:0">
+    <div class="conteneur">
+      <div class="section-tete centre">
+        <span class="surtitre">Fonctionnalités</span>
+        <h2>Un seul outil, de la route à la comptabilité.</h2>
+        <p>Chaque module parle aux autres : un plein alimente le contrôle carburant et le coût au kilomètre, une mission devient une facture, un bon de travail sort les pièces du stock.</p>
+      </div>
+
+      <div class="fonction" data-bulle="Le camion roule, vous le voyez">
+        <div class="fonction-texte">
+          <span class="surtitre">Carte en direct</span>
+          <h3>Où est chaque véhicule, et ce qu’il fait.</h3>
+          <p>Toute la flotte sur la carte, en conduite, à l’arrêt ou moteur coupé, avec la fiche du véhicule à portée de clic.</p>
+          <ul class="points">
+            <li>Replay des trajets d’une journée</li>
+            <li>Alertes GPS : excès de vitesse, zones, chute de carburant, conduite hors horaires</li>
+            <li>Kilométrage et heures moteur mis à jour automatiquement</li>
+          </ul>
+        </div>
+        <div class="capture"><img src="/vitrine/ecrans/carte.webp" width="1600" height="1000" loading="lazy" alt="Carte GPS en direct avec la fiche d’un camion en conduite"></div>
+      </div>
+
+      <div class="fonction inverse" data-bulle="Écart entre litres et kilomètres">
+        <div class="fonction-texte">
+          <span class="surtitre">Contrôle carburant</span>
+          <h3>Chaque litre justifié.</h3>
+          <p>FleetFlow rapproche les pleins, les relevés de cartes carburant et la distance réellement parcourue. Les écarts ressortent d’eux-mêmes.</p>
+          <ul class="points">
+            <li>Litres servis, distance GPS et consommation théorique comparés</li>
+            <li>Relevés de cartes carburant importés et rapprochés</li>
+            <li>Cuves internes avec jaugeage et sorties</li>
+          </ul>
+        </div>
+        <div class="capture"><img src="/vitrine/ecrans/carburant.webp" width="1600" height="1000" loading="lazy" alt="Contrôle carburant : consommation par véhicule et écarts détectés"></div>
+      </div>
+
+      <div class="fonction" data-bulle="Bon signé, facture prête">
+        <div class="fonction-texte">
+          <span class="surtitre">Missions &amp; facturation</span>
+          <h3>Du bon de commande à la facture.</h3>
+          <p>Planifiez transports, missions et réservations, affectez véhicule et conducteur, suivez l’exécution.</p>
+          <ul class="points">
+            <li>Bons d’enlèvement et de livraison signés sur place, liés à une mission ou seuls</li>
+            <li>Facturation avec la grille tarifaire du client appliquée automatiquement</li>
+            <li>Export comptable au format SYSCOHADA</li>
+          </ul>
+        </div>
+        <div class="capture"><img src="/vitrine/ecrans/missions.webp" width="1600" height="1000" loading="lazy" alt="Liste des missions avec leur statut, véhicule et conducteur"></div>
+      </div>
+
+      <div class="fonction inverse" data-bulle="Qui est libre demain ?">
+        <div class="fonction-texte">
+          <span class="surtitre">Planning</span>
+          <h3>Qui roule, quand, avec quoi.</h3>
+          <p>Le planning de la flotte d’un coup d’œil : missions, réservations et immobilisations des véhicules, congés et formations des conducteurs.</p>
+          <ul class="points">
+            <li>Vue par véhicule ou par conducteur</li>
+            <li>Chevauchements signalés en rouge</li>
+            <li>Un clic sur un jour libre pour planifier</li>
+          </ul>
+        </div>
+        <div class="capture"><img src="/vitrine/ecrans/planning.webp" width="1600" height="1000" loading="lazy" alt="Planning des véhicules sur plusieurs jours"></div>
+      </div>
+
+      <div class="fonction" data-bulle="Pièces sorties du stock">
+        <div class="fonction-texte">
+          <span class="surtitre">Atelier &amp; stock</span>
+          <h3>Un entretien suivi, des pièces maîtrisées.</h3>
+          <p>Bons de travail, entretien préventif, stock de pièces et pneus : l’atelier travaille dans le même outil que l’exploitation.</p>
+          <ul class="points">
+            <li>Entretien préventif au kilomètre, aux heures moteur ou à la date</li>
+            <li>Stock de pièces valorisé au coût moyen pondéré (CMUP)</li>
+            <li>Pneus suivis jusqu’au coût par kilomètre</li>
+          </ul>
+        </div>
+        <div class="capture"><img src="/vitrine/ecrans/stock.webp" width="1600" height="1000" loading="lazy" alt="Création d’un bon de travail avec sortie de pièces du stock"></div>
+      </div>
+
+      <div class="fonction inverse" data-bulle="Assurance à renouveler bientôt">
+        <div class="fonction-texte">
+          <span class="surtitre">Fiche véhicule</span>
+          <h3>Toute la vie d’un véhicule au même endroit.</h3>
+          <p>Documents, entretiens, pleins, sinistres, amendes et coûts : l’historique complet, sans fouiller les classeurs.</p>
+          <ul class="points">
+            <li>Documents avec alerte avant expiration</li>
+            <li>Sinistres suivis jusqu’à l’indemnisation</li>
+            <li>Amendes affectées au conducteur responsable</li>
+          </ul>
+        </div>
+        <div class="capture"><img src="/vitrine/ecrans/fiche-vehicule.webp" width="1600" height="1000" loading="lazy" alt="Fiche d’un camion : compteurs, documents, coûts et historique"></div>
+      </div>
+
+      <div class="fonction" data-bulle="Coût au kilomètre calculé">
+        <div class="fonction-texte">
+          <span class="surtitre">Rapports</span>
+          <h3>Des chiffres pour décider.</h3>
+          <p>Coût au kilomètre, dépenses par poste, comparaison par site, rentabilité par client et suivi des budgets, sur la période de votre choix.</p>
+          <ul class="points">
+            <li>Coût réel par véhicule, par site, par client</li>
+            <li>Budgets et dépassements</li>
+            <li>Export Excel en un clic</li>
+          </ul>
+        </div>
+        <div class="capture"><img src="/vitrine/ecrans/rapports.webp" width="1600" height="1000" loading="lazy" alt="Rapports sur 12 mois : coûts par poste et coût au kilomètre"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Conducteurs -->
+  <section class="section sombre">
+    <div class="conteneur terrain">
+      <div>
+        <span class="surtitre">Espace conducteur</span>
+        <h2 style="margin:14px 0 16px">Vos conducteurs ont leur espace, sur leur téléphone.</h2>
+        <p style="color:var(--encre-texte);font-size:18px">Rien à installer : le conducteur se connecte avec son numéro, dans le navigateur de son téléphone.</p>
+        <ul class="points">
+          <li>Ses missions du jour et leur suivi</li>
+          <li>La check-list du véhicule avant le départ</li>
+          <li>Le plein déclaré avec la photo du ticket</li>
+          <li>Un problème signalé en quelques secondes</li>
+          <li>Pour les VTC : versements par Orange Money, MTN MoMo, Moov Money ou Wave</li>
+        </ul>
+      </div>
+      <div class="telephone"><img src="/vitrine/ecrans/conducteur.webp" width="780" height="1688" loading="lazy" alt="Espace conducteur sur téléphone : missions du jour et actions rapides"><span class="avis a1" aria-hidden="true">Mission démarrée</span><span class="avis a2" aria-hidden="true">Check-list faite</span><span class="avis a3" aria-hidden="true">Plein déclaré</span></div>
+    </div>
+  </section>
+
+  <!-- Atouts -->
+  <section class="section">
+    <div class="conteneur">
+      <div class="section-tete">
+        <span class="surtitre">Fonctionne avec ce que vous avez</span>
+        <h2>Avec un GPS, avec Excel, ou à la main.</h2>
+        <p>Pas besoin de tout changer pour commencer. FleetFlow se branche sur l’existant et chaque donnée garde sa source.</p>
+      </div>
+      <div class="grille-atouts">
+        <div class="atout">
+          <div class="icone"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></div>
+          <h3>Votre plateforme GPS</h3>
+          <p>Connexion par clé API : véhicules, positions, compteurs, trajets et pleins arrivent seuls. Les clés sont chiffrées.</p>
+        </div>
+        <div class="atout">
+          <div class="icone"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg></div>
+          <h3>Vos fichiers Excel</h3>
+          <p>Importez véhicules, conducteurs, pleins ou relevés de cartes carburant depuis vos tableaux existants.</p>
+        </div>
+        <div class="atout">
+          <div class="icone"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16v4z"/><path d="M13.5 6.5l4 4"/></svg></div>
+          <h3>La saisie manuelle</h3>
+          <p>Sans GPS, tout se saisit simplement : compteurs, pleins, entretiens, missions. Rien n’est réservé aux flottes équipées.</p>
+        </div>
+        <div class="atout">
+          <div class="icone"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 19c.6-3 2.8-4.6 5.5-4.6s4.9 1.6 5.5 4.6"/><path d="M16 5.5a3 3 0 0 1 0 5.6M18 14.6c1.4.6 2.3 2 2.6 4.4"/></svg></div>
+          <h3>Rôles et accès</h3>
+          <p>Administrateur, gestionnaire de flotte, lecture seule, conducteur : chacun a les droits qui lui reviennent.</p>
+        </div>
+      </div>
+      <div class="grille-atouts" style="margin-top:14px">
+        <div class="atout">
+          <div class="icone"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M15 9.5c-.6-1-1.7-1.5-3-1.5-1.7 0-3 .9-3 2.2 0 3 6 1.6 6 4.6 0 1.3-1.3 2.2-3 2.2-1.4 0-2.6-.6-3.1-1.6M12 6v2M12 16v2"/></svg></div>
+          <h3>En FCFA</h3>
+          <p>Montants en francs CFA, export comptable SYSCOHADA.</p>
+        </div>
+        <div class="atout">
+          <div class="icone"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18h2"/></svg></div>
+          <h3>Mobile money</h3>
+          <p>Orange Money, MTN MoMo, Moov Money et Wave pour les versements des chauffeurs VTC.</p>
+        </div>
+        <div class="atout">
+          <div class="icone"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg></div>
+          <h3>API ouverte</h3>
+          <p>Toute plateforme peut envoyer ses données à FleetFlow avec un jeton sécurisé.</p>
+        </div>
+        <div class="atout">
+          <div class="icone"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg></div>
+          <h3>Rien à installer</h3>
+          <p>FleetFlow s’ouvre dans le navigateur, sur ordinateur comme sur téléphone.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  
+
+  <!-- Tarifs -->
+  <section class="section" id="tarifs" style="background:var(--surface);border-block:1px solid var(--bordure)">
+    <div class="conteneur">
+      <div class="section-tete centre">
+        <span class="surtitre">Offres</span>
+        <h2>Commencez gratuitement, choisissez ensuite.</h2>
+        <p>Toutes les fonctions sont incluses pendant l’essai. Choisissez ensuite selon la taille de votre flotte et les modules dont vous avez besoin.</p>
+      </div>
+      <div class="tarifs"><article class="tarif"><span class="nom">Découverte</span><div class="prix">Gratuit</div><p class="detail">30 jours gratuits, toutes les fonctions, jusqu’à 10 véhicules, sans carte bancaire.</p><ul class="offre-liste"><li>Jusqu’à 10 véhicules</li><li>3 utilisateurs (accès conducteurs illimités)</li><li>Tous les modules</li><li>2 connecteurs GPS</li><li>Analyses et journal d’activité</li><li>Support par e-mail</li></ul><a class="btn btn-signal" href="#bientot">Démarrer l’essai</a></article>
+<article class="tarif"><span class="nom">Solo</span><div class="prix">15 000 FCFA <small>/ mois</small></div><p class="detail">Pour le particulier, le chauffeur VTC ou l’artisan : l’essentiel pour suivre ses véhicules.</p><ul class="offre-liste"><li>Jusqu’à 5 véhicules</li><li>2 utilisateurs (accès conducteurs illimités)</li><li>Socle : véhicules, conducteurs, carburant, documents, dépenses, géolocalisation</li><li>1 connecteur GPS</li><li>Support par e-mail</li></ul><a class="btn btn-clair" href="#bientot">Commencer par l’essai</a></article>
+<article class="tarif"><span class="nom">Essentiel</span><div class="prix">35 000 FCFA <small>/ mois</small></div><p class="detail">Pour les PME : missions, planning, entretien et suivi complet de la flotte.</p><ul class="offre-liste"><li>25 véhicules compris, puis 1 500 FCFA par véhicule en plus</li><li>8 utilisateurs (accès conducteurs illimités)</li><li>Missions, planning, entretien, géolocalisation</li><li>2 connecteurs GPS</li><li>Support par e-mail et WhatsApp</li></ul><a class="btn btn-clair" href="#bientot">Commencer par l’essai</a></article>
+<article class="tarif vedette"><span class="recommande">Recommandé</span><span class="nom">Pro</span><div class="prix">89 000 FCFA <small>/ mois</small></div><p class="detail">Toute la gestion de flotte : atelier, magasin, achats et validations, assurances, analyses.</p><ul class="offre-liste"><li>100 véhicules compris, puis 1 000 FCFA par véhicule en plus</li><li>25 utilisateurs (accès conducteurs illimités)</li><li>Tous les modules</li><li>Connecteurs GPS illimités</li><li>Analyses et journal d’activité</li><li>Support prioritaire, référent nommé</li></ul><a class="btn btn-signal" href="#bientot">Commencer par l’essai</a></article>
+<article class="tarif"><span class="nom">Entreprise</span><div class="prix"><small>dès</small> 250 000 FCFA <small>/ mois</small></div><p class="detail">Grands parcs et groupes multi-sites, API d’envoi. Au-delà de 1 000 véhicules : sur devis.</p><ul class="offre-liste"><li>300 véhicules compris, puis 600 FCFA par véhicule en plus</li><li>Utilisateurs illimités</li><li>Tous les modules</li><li>Connecteurs GPS illimités, API d’envoi</li><li>Analyses et journal d’activité</li><li>Chargé de compte, délai de réponse garanti</li></ul><a class="btn btn-clair" href="#bientot">Commencer par l’essai</a></article></div>
+      <p class="note-tarifs">Payé à l’année : <strong>2 mois offerts</strong> et mise en service offerte. Paiement par virement, chèque ou mobile money (Orange Money, MTN MoMo, Moov Money, Wave).<br>À la fin de l’essai, vos données restent consultables : rien n’est perdu.</p>
+    </div>
+  </section>
+
+  <section class="section" id="gps"><div class="conteneur"><div class="section-tete centre"><span class="surtitre">GPS clé en main</span>
+    <h2>Pas encore de GPS ? Nous posons les boîtiers.</h2>
+    <p>Nos techniciens posent et configurent le boîtier, la SIM est fournie, et FleetFlow est compris dans l’abonnement de chaque véhicule équipé. Boîtier vendu, ou loué avec une caution.</p></div>
+    <div class="gps-grille"><div class="gps-bloc"><h3>Abonnement mensuel par véhicule</h3><table class="gps-table"><tbody><tr><td>Abonnement GPS Essentiel</td><td>10 000 FCFA</td></tr><tr><td>Abonnement GPS Pro</td><td>15 000 FCFA</td></tr><tr><td>Abonnement GPS + un capteur (LV-CAN, sonde ou balise)</td><td>18 000 FCFA</td></tr><tr><td>Abonnement 4G (Côte d’Ivoire)</td><td>17 500 FCFA</td></tr><tr><td>Abonnement 4G itinérance (2 à 3 pays CEDEAO)</td><td>18 500 FCFA</td></tr></tbody></table>
+    <p class="muet">SIM, données et logiciel FleetFlow compris. Abonnements Essentiel et Pro : −10 % dès 10 véhicules, −15 % dès 30 véhicules, −20 % dès 50 véhicules.</p></div>
+    <div class="gps-bloc"><h3>Matériel posé (achat)</h3><table class="gps-table"><tbody><tr><td>Teltonika FMB920 (2G, compact)</td><td>75 000 FCFA</td></tr><tr><td>Teltonika FMB120 (2G, entrées/sorties, Bluetooth)</td><td>95 000 FCFA</td></tr><tr><td>Teltonika FMC150 (4G, lecteur CAN intégré)</td><td>150 000 FCFA</td></tr><tr><td>Sonde de carburant (niveau du réservoir)</td><td>225 000 FCFA</td></tr><tr><td>Balise GPS autonome (remorque, engin, conteneur)</td><td>85 000 FCFA</td></tr></tbody></table>
+    <p class="muet">Pose, câblage, configuration et test compris. Garantie 12 mois. En location : dès 9 000 FCFA par mois, avec une caution.</p></div></div>
+    <p class="note-tarifs">Déplacement hors Abidjan sur devis. Vous avez déjà des GPS ? Les offres ci-dessus relient vos boîtiers existants (Mapon, Traccar, Wialon…).</p></div></section>
+
+  <!-- Questions -->
+  <section class="section" id="questions">
+    <div class="conteneur">
+      <div class="section-tete centre">
+        <span class="surtitre">Questions fréquentes</span>
+        <h2>Vous vous demandez sans doute…</h2>
+      </div>
+      <div class="faq">
+        <details>
+          <summary>Faut-il avoir des véhicules équipés de GPS ?</summary>
+          <p>Non. Avec une plateforme GPS, FleetFlow s’y connecte par clé API et récupère positions, compteurs, trajets et pleins automatiquement. Sans GPS, tout se saisit à la main ou s’importe depuis Excel, et toutes les fonctions de gestion restent disponibles.</p>
+        </details>
+        <details>
+          <summary>Mes conducteurs doivent-ils installer une application ?</summary>
+          <p>Non. L’espace conducteur s’ouvre dans le navigateur du téléphone. Le conducteur se connecte avec son numéro et voit ses missions, sa check-list et peut déclarer un plein ou signaler un problème.</p>
+        </details>
+        <details>
+          <summary>Que se passe-t-il à la fin de l’essai gratuit ?</summary>
+          <p>Aucun prélèvement : aucune carte bancaire n’est demandée à l’inscription. À la fin des 30 jours, vos données restent consultables en lecture ; il suffit de choisir une offre pour continuer à saisir et synchroniser.</p>
+        </details>
+        <details>
+          <summary>Puis-je reprendre mes données existantes ?</summary>
+          <p>Oui. Véhicules, conducteurs, pleins et relevés de cartes carburant s’importent depuis vos fichiers Excel ou CSV. Les données venant du GPS arrivent par la connexion à votre plateforme.</p>
+        </details>
+        <details>
+          <summary>Mes données sont-elles séparées de celles des autres clients ?</summary>
+          <p>Oui. Chaque société a son espace isolé, avec ses propres utilisateurs et rôles. Les clés API de vos plateformes GPS sont stockées chiffrées.</p>
+        </details>
+        <details>
+          <summary>FleetFlow convient-il à une petite flotte ?</summary>
+          <p>Oui. L’offre Essentiel couvre jusqu’à 25 véhicules. Les flottes plus importantes passent à l’offre Pro ou Entreprise.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- Appel final -->
+  <section class="section final sombre">
+    <div class="conteneur">
+      <span class="surtitre">Prêt à voir clair ?</span>
+      <h2>Votre flotte sous contrôle <em>dès cette semaine.</em></h2>
+      <p>Créez votre espace en quelques minutes, ajoutez vos véhicules ou connectez votre GPS, et voyez tout de suite où part votre argent.</p>
+      <div class="ctas">
+        <a class="btn btn-signal" href="#bientot">Démarrer l’essai gratuit</a>
+        <a class="btn btn-contour" href="#bientot">J’ai déjà un compte</a>
+      </div>
+      
+    </div>
+  </section>
+</main>
+
+<footer class="pied">
+  <div class="conteneur">
+    <span>© FleetFlow Africa — Logiciel de gestion de flotte</span>
+    <span><a href="#bientot">Se connecter</a> · <a href="#bientot">Créer un compte</a></span>
+    
+  </div>
+</footer>
+<aside class="bientot" id="bientot" role="dialog" aria-labelledby="titre-bientot"><div><img src="/favicon.svg" alt=""><h2 id="titre-bientot">Bientôt disponible</h2>
+<p>FleetFlow Africa ouvre prochainement. En attendant, découvrez tout ce que l’application fera pour votre flotte.</p><a class="btn btn-encre" href="#fermer">Continuer la visite</a></div></aside>
+</body>
+</html>
