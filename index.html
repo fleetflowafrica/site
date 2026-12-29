@@ -187,7 +187,7 @@
             <li>Compteurs mis à jour tout seuls</li>
           </ul>
         </div>
-        <div class="capture"><picture><source media="(max-width: 640px)" srcset="/vitrine/ecrans/carte-tel.webp" width="830" height="990"><img src="/vitrine/ecrans/carte.webp" srcset="/vitrine/ecrans/carte-1440.webp 1440w, /vitrine/ecrans/carte.webp 2880w" sizes="(max-width: 980px) 94vw, 690px" width="2880" height="1800" loading="lazy" alt="Carte GPS en direct avec la fiche d’un camion en conduite"></picture></div>
+        <div class="capture"><picture><source media="(max-width: 640px)" srcset="/vitrine/ecrans/carte-tel.webp" width="960" height="1366"><img src="/vitrine/ecrans/carte.webp" srcset="/vitrine/ecrans/carte-1440.webp 1440w, /vitrine/ecrans/carte.webp 2880w" sizes="(max-width: 980px) 94vw, 690px" width="2880" height="1800" loading="lazy" alt="Carte GPS en direct avec tous les véhicules et leur état"></picture></div>
       </div>
 
       <div class="fonction inverse" data-bulle="Écart entre litres et kilomètres">
@@ -201,10 +201,24 @@
             <li>Cuves internes avec jaugeage et sorties</li>
           </ul>
         </div>
-        <div class="capture"><picture><source media="(max-width: 640px)" srcset="/vitrine/ecrans/carburant-tel.webp" width="1000" height="745"><img src="/vitrine/ecrans/carburant.webp" srcset="/vitrine/ecrans/carburant-1440.webp 1440w, /vitrine/ecrans/carburant.webp 2880w" sizes="(max-width: 980px) 94vw, 690px" width="2880" height="1800" loading="lazy" alt="Contrôle carburant : consommation par véhicule et écarts détectés"></picture></div>
+        <div class="capture"><picture><source media="(max-width: 640px)" srcset="/vitrine/ecrans/carburant-tel.webp" width="1000" height="760"><img src="/vitrine/ecrans/carburant.webp" srcset="/vitrine/ecrans/carburant-1440.webp 1440w, /vitrine/ecrans/carburant.webp 2880w" sizes="(max-width: 980px) 94vw, 690px" width="2880" height="1800" loading="lazy" alt="Contrôle carburant : consommation par véhicule et écarts détectés"></picture></div>
       </div>
 
-      <div class="fonction" data-bulle="Bon signé, facture prête">
+      <div class="fonction" data-bulle="95 litres partis à l’arrêt">
+        <div class="fonction-texte">
+          <span class="surtitre">Suivi des réservoirs</span>
+          <h3>Du carburant disparaît ? Vous le voyez.</h3>
+          <p>Avec une sonde reliée au GPS, le niveau du réservoir se suit heure par heure.</p>
+          <ul class="points">
+            <li>Baisse brutale signalée, avec l’heure et le lieu</li>
+            <li>Plein déclaré comparé aux litres vraiment entrés</li>
+            <li>Consommation entre deux pleins</li>
+          </ul>
+        </div>
+        <div class="capture"><picture><source media="(max-width: 640px)" srcset="/vitrine/ecrans/reservoirs-tel.webp" width="1000" height="1305"><img src="/vitrine/ecrans/reservoirs.webp" srcset="/vitrine/ecrans/reservoirs-1440.webp 1440w, /vitrine/ecrans/reservoirs.webp 2880w" sizes="(max-width: 980px) 94vw, 690px" width="2880" height="1800" loading="lazy" alt="Courbe du niveau d’un réservoir : un plein conforme, puis une baisse brutale de 95 litres"></picture></div>
+      </div>
+
+      <div class="fonction inverse" data-bulle="Bon signé, facture prête">
         <div class="fonction-texte">
           <span class="surtitre">Missions &amp; facturation</span>
           <h3>Du bon de commande à la facture.</h3>
@@ -215,10 +229,10 @@
             <li>Export comptable au format SYSCOHADA</li>
           </ul>
         </div>
-        <div class="capture"><picture><source media="(max-width: 640px)" srcset="/vitrine/ecrans/missions-tel.webp" width="1000" height="955"><img src="/vitrine/ecrans/missions.webp" srcset="/vitrine/ecrans/missions-1440.webp 1440w, /vitrine/ecrans/missions.webp 2880w" sizes="(max-width: 980px) 94vw, 690px" width="2880" height="1800" loading="lazy" alt="Liste des missions avec leur statut, véhicule et conducteur"></picture></div>
+        <div class="capture"><picture><source media="(max-width: 640px)" srcset="/vitrine/ecrans/missions-tel.webp" width="1000" height="795"><img src="/vitrine/ecrans/missions.webp" srcset="/vitrine/ecrans/missions-1440.webp 1440w, /vitrine/ecrans/missions.webp 2880w" sizes="(max-width: 980px) 94vw, 690px" width="2880" height="1800" loading="lazy" alt="Liste des missions avec leur statut, véhicule et conducteur"></picture></div>
       </div>
 
-      <div class="fonction inverse" data-bulle="Qui est libre demain ?">
+      <div class="fonction" data-bulle="Qui est libre demain ?">
         <div class="fonction-texte">
           <span class="surtitre">Planning</span>
           <h3>Qui roule, quand, avec quoi.</h3>
@@ -232,7 +246,7 @@
         <div class="capture"><picture><source media="(max-width: 640px)" srcset="/vitrine/ecrans/planning-tel.webp" width="920" height="1060"><img src="/vitrine/ecrans/planning.webp" srcset="/vitrine/ecrans/planning-1440.webp 1440w, /vitrine/ecrans/planning.webp 2880w" sizes="(max-width: 980px) 94vw, 690px" width="2880" height="1800" loading="lazy" alt="Planning des véhicules sur plusieurs jours"></picture></div>
       </div>
 
-      <div class="fonction" data-bulle="Pièces sorties du stock">
+      <div class="fonction inverse" data-bulle="Pièces sorties du stock">
         <div class="fonction-texte">
           <span class="surtitre">Atelier &amp; stock</span>
           <h3>Un entretien suivi, des pièces maîtrisées.</h3>
@@ -246,7 +260,7 @@
         <div class="capture"><picture><source media="(max-width: 640px)" srcset="/vitrine/ecrans/stock-tel.webp" width="1000" height="1180"><img src="/vitrine/ecrans/stock.webp" srcset="/vitrine/ecrans/stock-1440.webp 1440w, /vitrine/ecrans/stock.webp 2880w" sizes="(max-width: 980px) 94vw, 690px" width="2880" height="1800" loading="lazy" alt="Création d’un bon de magasin : réception, sortie, commande, retour ou inventaire"></picture></div>
       </div>
 
-      <div class="fonction inverse" data-bulle="Assurance à renouveler bientôt">
+      <div class="fonction" data-bulle="Assurance à renouveler bientôt">
         <div class="fonction-texte">
           <span class="surtitre">Fiche véhicule</span>
           <h3>Toute la vie d’un véhicule au même endroit.</h3>
@@ -257,10 +271,10 @@
             <li>Amendes affectées au conducteur responsable</li>
           </ul>
         </div>
-        <div class="capture"><picture><source media="(max-width: 640px)" srcset="/vitrine/ecrans/fiche-vehicule-tel.webp" width="1000" height="565"><img src="/vitrine/ecrans/fiche-vehicule.webp" srcset="/vitrine/ecrans/fiche-vehicule-1440.webp 1440w, /vitrine/ecrans/fiche-vehicule.webp 2880w" sizes="(max-width: 980px) 94vw, 690px" width="2880" height="1800" loading="lazy" alt="Fiche d’un camion : compteurs, documents, coûts et historique"></picture></div>
+        <div class="capture"><picture><source media="(max-width: 640px)" srcset="/vitrine/ecrans/fiche-vehicule-tel.webp" width="1000" height="583"><img src="/vitrine/ecrans/fiche-vehicule.webp" srcset="/vitrine/ecrans/fiche-vehicule-1440.webp 1440w, /vitrine/ecrans/fiche-vehicule.webp 2880w" sizes="(max-width: 980px) 94vw, 690px" width="2880" height="1800" loading="lazy" alt="Fiche d’un camion : compteurs, documents, coûts et historique"></picture></div>
       </div>
 
-      <div class="fonction" data-bulle="Coût au kilomètre calculé">
+      <div class="fonction inverse" data-bulle="Coût au kilomètre calculé">
         <div class="fonction-texte">
           <span class="surtitre">Rapports</span>
           <h3>Des chiffres pour décider.</h3>
@@ -271,7 +285,7 @@
             <li>Export Excel en un clic</li>
           </ul>
         </div>
-        <div class="capture"><picture><source media="(max-width: 640px)" srcset="/vitrine/ecrans/rapports-tel.webp" width="1000" height="1070"><img src="/vitrine/ecrans/rapports.webp" srcset="/vitrine/ecrans/rapports-1440.webp 1440w, /vitrine/ecrans/rapports.webp 2880w" sizes="(max-width: 980px) 94vw, 690px" width="2880" height="1800" loading="lazy" alt="Rapports sur 12 mois : coûts par poste et coût au kilomètre"></picture></div>
+        <div class="capture"><picture><source media="(max-width: 640px)" srcset="/vitrine/ecrans/rapports-tel.webp" width="1000" height="1060"><img src="/vitrine/ecrans/rapports.webp" srcset="/vitrine/ecrans/rapports-1440.webp 1440w, /vitrine/ecrans/rapports.webp 2880w" sizes="(max-width: 980px) 94vw, 690px" width="2880" height="1800" loading="lazy" alt="Rapports sur 12 mois : coûts par poste et coût au kilomètre"></picture></div>
       </div>
     </div>
   </section>
